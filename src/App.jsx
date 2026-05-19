@@ -10,6 +10,10 @@ import NotFoundPage from "./pages/NotFoundPage";
 import AuthLayout from "./layouts/AuthLayout";
 import SignUpPage from "./pages/AuthPages/SignUpPage";
 import SignInPage from "./pages/AuthPages/SignInPage";
+import ReportsPage from "./pages/DashboardPages/ReportsPage";
+import UsersPage from "./pages/DashboardPages/UsersPage";
+import DashboardPage from "./pages/DashboardPages/DashboardPage";
+import DashboardLayout from "./layouts/DashLayout";
 
 const routes = [
   {
@@ -39,8 +43,6 @@ const routes = [
       },
     ],
   },
-
-
   {
     path: "/auth",
     element: <AuthLayout />,
@@ -54,6 +56,43 @@ const routes = [
         element: <SignUpPage />,
       },
     ],
+  },
+  {
+    path: "/signin",
+    element: <AuthLayout />,
+    children: [
+      {
+        index: true,
+        element: <SignInPage />,
+      },
+    ],
+  },
+  {
+    path: "/signup",
+    element: <AuthLayout />,
+    children: [
+      {
+        index: true,
+        element: <SignUpPage />,
+      },
+    ],
+  },
+  {
+    path: "/dashboard",
+    element: <DashboardLayout />,
+    children: [
+      { index: true, element: <DashboardPage /> },
+      { path: "reports", element: <ReportsPage /> },
+      { path: "users", element: <UsersPage /> },
+    ],
+  },
+  {
+    path: "/reports",
+    element: <ReportsPage />,
+  },
+  {
+    path: "/users",
+    element: <UsersPage />,
   },
 ];
 

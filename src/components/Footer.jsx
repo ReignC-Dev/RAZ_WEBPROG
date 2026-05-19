@@ -36,6 +36,12 @@ const Footer = () => {
               <Link to="/articles" className="transition hover:text-[#2563eb]">
                 Articles
               </Link>
+              <Link to="/signin" className="transition hover:text-[#2563eb]">
+                Sign In
+              </Link>
+              <Link to="/signup" className="transition hover:text-[#2563eb]">
+                Sign Up
+              </Link>
             </nav>
           </div>
 
